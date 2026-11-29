@@ -1,3 +1,5 @@
+import random
+
 class Game:
     def __init__(self):
         self.day = 1
@@ -69,3 +71,31 @@ class Game:
         self.wisps += 1
         self.actions_left -= 1
         return "Wisp summoned! Current wisps: {}".format(self.wisps)
+
+    def resolve_night(self):
+        base_drain = 10 + (self.day * 10)
+        protection = (self.brazier_level - 1) * 5
+        events = ["Calm Night", "Clear Sky", "Howling Gale", "Shadow Beast"]
+        weights = [40, 20, 25, 15]
+        event = random.choices(events, weights=weights, k=1)[0]
+
+        if event == "Calm Night":
+            event_modifier = 0
+        elif event == "Clear Sky":
+            event_modifier = -5
+        elif event == "Howling Gale":
+            event_modifier = 10
+        elif event == "Shadow Beast":
+            event_modifier = 5 if self.brazier_level >= 2 else 15
+
+        total_drain = max(5, base_drain - protection + event_modifier)
+        self.light = max(0,  self.light - total_drain)
+
+        if self.is_game_over():
+            return f"{event} occurred! Light drained by {total_drain}. The brazier has gone out! Game Over!"
+        self.day += 1
+        self.actions_left = 3
+        if not self.is_victory() and self.wisps > 0:
+            self.timber += self.wisps
+            self.aether += self.wisps
+            return f"{event} occurred! Light drained by {total_drain}. Current light: {self.light}. wisps collected {self.wisps} timber and aether. Day {self.day} begins."
