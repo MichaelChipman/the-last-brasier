@@ -14,10 +14,10 @@ class Game:
         self.actions_left = 3
 
     def is_game_over(self):
-        return True if self.light <=0 else False
+        return self.light <=0
 
     def is_victory(self):
-        return True if self.day > self.max_days and self.light > 0 else False
+        return self.day > self.max_days and self.light > 0
 
     def forage_timber(self):
         if self.actions_left > 0:
@@ -95,7 +95,12 @@ class Game:
             return f"{event} occurred! Light drained by {total_drain}. The brazier has gone out! Game Over!"
         self.day += 1
         self.actions_left = 3
-        if not self.is_victory() and self.wisps > 0:
+
+        if self.is_victory():
+            return f"{event} occurred! Light drained by {total_drain}. You survived the final night with {self.light} light remaining!"
+        elif self.wisps > 0:
             self.timber += self.wisps
             self.aether += self.wisps
-            return f"{event} occurred! Light drained by {total_drain}. Current light: {self.light}. wisps collected {self.wisps} timber and aether. Day {self.day} begins."
+            return f"{event} occurred! Light drained by {total_drain}. Current light: {self.light}. Wisps collected {self.wisps} timber and aether. Day {self.day} begins."
+        else:
+            return f"{event} occurred! Light drained by {total_drain}. Current light: {self.light}. Day {self.day} begins."
