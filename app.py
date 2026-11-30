@@ -15,6 +15,10 @@ def build_state(message=""):
             "message": message
             }
 
+@app.get("/")
+def index():
+    return app.send_static_file("index.html")
+
 @app.get("/api/state")
 def get_state():
     return build_state()
