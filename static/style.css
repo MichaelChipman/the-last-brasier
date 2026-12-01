@@ -1,0 +1,325 @@
+/*
+ * Author: Michael Chipman
+ * Date: 2026-12-01
+ */
+
+:root {
+    --light-percent: 50%;
+    --darkness-alpha: 0.55;
+    --ember: #ff9d3b;
+    --ember-glow: #ff5e1a;
+    --aether: #4deeea;
+    --panel-bg: rgba(12, 16, 22, 0.82);
+    --panel-border: rgba(255, 157, 59, 0.3);
+    --text-main: #e8e6e3;
+    --text-muted: #9aa5b1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Georgia", "Times New Roman", serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    background: #080b10 url("/static/bg-island.jpg") center center / cover no-repeat fixed;
+    position: relative;
+}
+
+/* Dynamic Darkness Vignette */
+#darkness-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(
+        circle at center,
+        rgba(0, 0, 0, 0.15) 0%,
+        rgba(0, 0, 0, var(--darkness-alpha)) var(--light-percent),
+        rgba(0, 0, 0, 0.96) 100%
+    );
+    transition: background 0.6s ease, opacity 0.8s ease;
+}
+
+/* Main UI Container (Transparent so the island shows through) */
+.game-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 960px;
+    padding: 1.5rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--panel-border);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: var(--ember);
+    text-shadow: 0 0 12px rgba(255, 120, 30, 0.5);
+    letter-spacing: 0.5px;
+}
+
+#day {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-weight: bold;
+}
+
+/* Light Meter */
+.light-panel {
+    margin-bottom: 1.25rem;
+}
+
+#light {
+    margin-bottom: 0.4rem;
+    font-weight: bold;
+    color: var(--ember);
+}
+
+.light-bar-track {
+    width: 100%;
+    height: 14px;
+    background: transparent;
+    border: 1px solid rgba(255, 157, 59, 0.4);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+#light-bar-fill {
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--ember-glow), var(--ember), #ffe08a);
+    box-shadow: 0 0 10px var(--ember);
+    transition: width 0.4s ease;
+}
+
+/* Resource HUD */
+.hud {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.hud p {
+    background: rgba(20, 26, 36, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+#aether, #wisps {
+    border-color: rgba(77, 238, 234, 0.25);
+    color: var(--aether);
+}
+
+/* Narrative Message Box */
+.message-box {
+    background: transparent;
+    border-left: 3px solid var(--ember);
+    border-right: 3px solid var(--ember);
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.25rem;
+    min-height: 3.2rem;
+    display: flex;
+    align-items: center;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+/* End-of-Game Banner */
+.end-banner {
+    text-align: center;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+    border-radius: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+.beast-eyes {
+    display: none;
+    justify-content: center;
+    gap: 85px;
+    margin-bottom: 3rem;
+    filter:
+        drop-shadow(0 0 14px rgba(255, 15, 15, 0.95))
+        drop-shadow(0 0 38px rgba(180, 0, 0, 0.7));
+    animation: beast-glare 3.5s ease-in-out infinite;
+}
+
+.eye {
+    width: 95px;
+    height: 30px;
+    background: radial-gradient(circle at 50% 55%, #ff8a8a 0%, #ff1111 40%, #7a0000 100%);
+    clip-path: polygon(0% 15%, 45% 28%, 100% 72%, 65% 100%, 22% 85%);
+}
+
+.eye:last-child {
+    transform: scaleX(-1);
+}
+
+@keyframes beast-glare {
+    0%, 100% {
+        opacity: 0.75;
+        transform: scale(0.98);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.03);
+    }
+}
+
+/* Buttons */
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.day-actions, .system-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+button {
+    flex: 1 1 130px;
+    padding: 0.7rem 1rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: var(--text-main);
+    background: #1b222c;
+    border: 1px solid rgba(255, 157, 59, 0.35);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+button:hover:not(:disabled) {
+    background: #283342;
+    border-color: var(--ember);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+#btn-resolve {
+    background: #2e1d26;
+    border-color: #c94a4a;
+}
+
+#btn-resolve:hover:not(:disabled) {
+    background: #472836;
+    border-color: #ff6b6b;
+}
+
+#btn-reset {
+    background: #1a2b2e;
+    border-color: var(--aether);
+}
+
+#btn-reset:hover:not(:disabled) {
+    background: #233c40;
+}
+
+/* Victory State: Shroud Lifts to Warm Dawn */
+body.victory #darkness-overlay {
+    opacity: 0;
+}
+
+body.victory .end-banner {
+    background: rgba(255, 196, 92, 0.15);
+    border: 1px solid #ffd27d;
+    color: #ffe4a3;
+}
+
+/* Game Over State: Near-Black + Red Beast Eyes */
+body.game-over #darkness-overlay {
+    background: #000000;
+}
+
+body.game-over .end-banner {
+    background: rgba(30, 5, 5, 0.85);
+    border: 1px solid #9e1b1b;
+    color: #ff4d4d;
+}
+
+body.game-over .beast-eyes {
+    display: flex;
+}
+
+/* Hide gameplay HUD and action buttons on both end screens */
+body.victory header,
+body.victory .light-panel,
+body.victory .hud,
+body.victory .message-box,
+body.victory .day-actions,
+body.victory #btn-resolve,
+body.game-over header,
+body.game-over .light-panel,
+body.game-over .hud,
+body.game-over .message-box,
+body.game-over .day-actions,
+body.game-over #btn-resolve {
+    display: none;
+}
+
+/* Keep Reset Game centered so the player can start a new run */
+body.victory .system-actions,
+body.game-over .system-actions {
+    justify-content: center;
+}
+
+body.victory #btn-reset,
+body.game-over #btn-reset {
+    flex: 0 1 200px;
+}
+
+/* Victory: Clean floating message over the background */
+body.victory .end-banner {
+    background: transparent;
+    border: none;
+    color: #ffe4a3;
+    font-size: 1.4rem;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+/* Game Over: Pitch black with only the red eyes */
+body.game-over .end-banner {
+    background: transparent;
+    border: none;
+}
+
+body.game-over #end-title {
+    display: none;
+}
+
+/* Swap to Utopia Background on Victory */
+body.victory {
+    background-image: url("/static/bg-victory.jpg");
+}

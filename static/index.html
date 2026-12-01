@@ -1,30 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>The Last Brazier</title>
+        <link rel="stylesheet" href="/static/style.css?v=2">
     </head>
     <body>
-        <header><h1>The Last Brazier</h1></header>
-        <main>
-            <p id="day">day</p>
-            <p id="light">light</p>
-            <p id="timber">timber</p>
-            <p id="aether">aether</p>
-            <p id="wisps">wisps</p>
-            <p id="brazier_level">brazier level</p>
-            <p id="actions_left">actions left</p>
-            <p id="message">message</p>
+        <div id="darkness-overlay"></div>
 
-            <section>
-                <button id="btn-timber">Harvest Timber</button>
-                <button id="btn-aether">Gather Aether</button>
-                <button id="btn-stoke">Stoke Brazier</button>
-                <button id="btn-upgrade">Upgrade Brazier</button>
-                <button id="btn-summon">Summon Wisp</button>
-                <button id="btn-resolve">Resolve Night</button>
-                <button id="btn-reset">Reset Game</button>
-            </section>
-        </main>
+        <div class="game-container">
+            <header>
+                <h1>The Last Brazier</h1>
+                <p id="day">Day: 1</p>
+            </header>
+            <main>
+                <section class="light-panel">
+                    <p id="light">Light: 50</p>
+                    <div class="light-bar-track">
+                        <div id="light-bar-fill"></div>
+                    </div>
+                </section>
+
+                <section class="hud">
+                    <p id="timber">Timber: 2</p>
+                    <p id="aether">Aether: 1</p>
+                    <p id="wisps">Wisps: 0</p>
+                    <p id="brazier_level">Brazier Level: 1</p>
+                    <p id="actions_left">Actions Left: 3</p>
+                </section>
+
+                <section class="message-box">
+                    <p id="message">Survive 5 nights until rescue arrives.</p>
+                </section>
+
+                <section id="end-banner" class="end-banner hidden">
+                    <div class="beast-eyes">
+                        <span class="eye"></span>
+                        <span class="eye"></span>
+                    </div>
+                    <h2 id="end-title"></h2>
+                </section>
+
+                <section class="actions">
+                    <div class="day-actions">
+                        <button id="btn-timber">Harvest Timber</button>
+                        <button id="btn-aether">Gather Aether</button>
+                        <button id="btn-stoke">Stoke Brazier</button>
+                        <button id="btn-upgrade">Upgrade Brazier</button>
+                        <button id="btn-summon">Summon Wisp</button>
+                    </div>
+                    <div class="system-actions">
+                        <button id="btn-resolve">Resolve Night</button>
+                        <button id="btn-reset">Reset Game</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+
         <script src="/static/app.js"></script>
     </body>
 </html>
