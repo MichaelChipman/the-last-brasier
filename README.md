@@ -54,9 +54,9 @@ pytest
 - [x] Core turn-based CLI game engine (`core_logic.py`, `game.py`)
 - [x] Automated `pytest` suite for core rules and edge cases (`test_core_logic.py`)
 - [x] Flask REST API & playable HTML/JS frontend
-- [ ] Log post-game action bug in GitHub Issues
-- [ ] Add regression tests to `pytest` suite
-- [ ] Fix post-game action lock (`game_over` flag & UI button disable)
+- [x] Log post-game action bug in GitHub Issues
+- [x] Add regression tests to `pytest` suite
+- [x] Fix post-game action lock (`game_over` flag & UI button disable)
 - [ ] Style UI to match `DESIGN.md` dark-fantasy theme
 - [ ] Migrate game state to SQLite for persistent saves
 - [ ] Add `users` table & session support for multi-user play
