@@ -182,7 +182,7 @@ def test_victory_on_final_night(monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr("core_logic.random.choices", lambda *args, **kwargs: ["Calm Night"])
 
     g = Game()
-    g.day = 7  # Adjust to your final playable day if is_victory() checks a different number
+    g.day = 5  # Adjust to your final playable day if is_victory() checks a different number
     g.light = 100
 
     result = g.resolve_night()
@@ -190,3 +190,78 @@ def test_victory_on_final_night(monkeypatch: pytest.MonkeyPatch):
     assert not g.is_game_over()
     assert g.is_victory()
     assert "survived the final night" in result
+
+def test_actions_and_night_blocked_after_defeat(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr("core_logic.random.choices", lambda *args, **kwargs: ["Calm Night"])
+
+    g = Game()
+    g.light = 0  # Defeat state
+    g.timber = 10
+    g.aether = 10
+    g.actions_left = 3
+    g.brazier_level = 1
+    g.wisps = 0
+    starting_day = g.day
+
+    assert g.is_game_over()
+
+    # Try every day action
+    g.forage_timber()
+    g.harvest_aether()
+    g.stoke_brazier()
+    g.upgrade_brazier()
+    g.summon_wisp()
+
+    assert g.timber == 10
+    assert g.aether == 10
+    assert g.light == 0
+    assert g.brazier_level == 1
+    assert g.wisps == 0
+    assert g.actions_left == 3
+
+    # Try resolving night again
+    g.resolve_night()
+    assert g.day == starting_day
+    assert g.light == 0
+    assert g.actions_left == 3
+
+
+def test_actions_and_night_blocked_after_victory(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr("core_logic.random.choices", lambda *args, **kwargs: ["Calm Night"])
+
+    g = Game()
+    g.day = 7
+    g.light = 100
+    g.resolve_night()  # Trigger victory state
+
+    assert g.is_victory()
+
+    # Give plenty of resources and actions to ensure the lock—not resource guards—blocks them
+    g.timber = 10
+    g.aether = 10
+    g.actions_left = 3
+    g.brazier_level = 1
+    g.wisps = 1
+    victory_day = g.day
+    victory_light = g.light
+
+    # Try every day action
+    g.forage_timber()
+    g.harvest_aether()
+    g.stoke_brazier()
+    g.upgrade_brazier()
+    g.summon_wisp()
+
+    assert g.timber == 10
+    assert g.aether == 10
+    assert g.light == victory_light
+    assert g.brazier_level == 1
+    assert g.wisps == 1
+    assert g.actions_left == 3
+
+    # Try resolving night again
+    g.resolve_night()
+    assert g.day == victory_day
+    assert g.light == victory_light
+    assert g.timber == 10
+    assert g.aether == 10

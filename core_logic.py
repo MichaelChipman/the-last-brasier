@@ -13,6 +13,9 @@ class Game:
         self.max_wisps = 3
         self.actions_left = 3
 
+    def is_ended(self):
+        return self.is_game_over() or self.is_victory()
+
     def is_game_over(self):
         return self.light <=0
 
@@ -20,6 +23,8 @@ class Game:
         return self.day > self.max_days and self.light > 0
 
     def forage_timber(self):
+        if self.is_ended():
+            return "Game has ended."
         if self.actions_left > 0:
             self.timber += 2
             self.actions_left -= 1
@@ -27,6 +32,8 @@ class Game:
         return "No actions left"
 
     def harvest_aether(self):
+        if self.is_ended():
+            return "Game has ended."
         if self.actions_left > 0:
             self.aether += 1
             self.actions_left -= 1
@@ -34,6 +41,8 @@ class Game:
         return "No actions left"
 
     def stoke_brazier(self):
+        if self.is_ended():
+            return "Game has ended."
         if self.actions_left <= 0:
             return "No actions left"
         if self.timber < 2:
@@ -46,6 +55,8 @@ class Game:
         return "Brazier stoked! Current light: {}".format(self.light)
 
     def upgrade_brazier(self):
+        if self.is_ended():
+            return "Game has ended."
         if self.actions_left <= 0:
             return "No actions left"
         if self.aether < 2:
@@ -60,6 +71,8 @@ class Game:
         return "Brazier upgraded! Current level: {}".format(self.brazier_level)
 
     def summon_wisp(self):
+        if self.is_ended():
+            return "Game has ended."
         if self.actions_left <= 0:
             return "No actions left"
         if self.aether < 2:
@@ -73,6 +86,8 @@ class Game:
         return "Wisp summoned! Current wisps: {}".format(self.wisps)
 
     def resolve_night(self):
+        if self.is_ended():
+            return "Game has ended."
         base_drain = 10 + (self.day * 10)
         protection = (self.brazier_level - 1) * 5
         events = ["Calm Night", "Clear Sky", "Howling Gale", "Shadow Beast"]

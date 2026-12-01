@@ -12,6 +12,7 @@ def build_state(message=""):
             "brazier_level": game.brazier_level,
             "wisps": game.wisps, "actions_left": game.actions_left, 
             "game_over": game.is_game_over(), "victory": game.is_victory(),
+            "game_ended": game.is_ended(),
             "message": message
             }
 
